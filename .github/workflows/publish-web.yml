@@ -1,4 +1,4 @@
-name: Publish web build v1.12
+name: Publish web build v1.13
 
 on:
   workflow_dispatch:
@@ -19,7 +19,7 @@ jobs:
           set -e
           url=""
           for i in 1 2 3 4 5 6; do
-            url=$(curl -sSL -A "Mozilla/5.0" "https://tmpfiles.org/wpe4eoAGLd5q/35-web.zip" | grep -oE 'https://tmpfiles\.org/dl/[^"'"'"']+' | head -1)
+            url=$(curl -sSL -A "Mozilla/5.0" "https://tmpfiles.org/wce7e3ABQtoB/35-web.zip" | grep -oE 'https://tmpfiles\.org/dl/[^"'"'"']+' | head -1)
             echo "url=$url"
             if [ -n "$url" ]; then
               curl -sSL --retry 3 -o /tmp/35-web.zip "$url" || true
@@ -40,5 +40,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Publish web build v1.12 (neutral lighting, wall panel removed, bedroom wall override, contrast)" || echo "no changes"
+          git commit -m "Publish web build v1.13 (bedroom poster hidden, hall glass hidden, yard light, camera fix)" || echo "no changes"
           git push
